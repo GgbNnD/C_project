@@ -20,6 +20,7 @@
 #include "DT7.hpp"
 #include "HW_can.hpp"
 #include "dm4310_drv.hpp"
+#include "imu_task.hpp"
 #include "iwdg.h"
 #include "math.h"
 /* Private macro -------------------------------------------------------------*/
@@ -53,12 +54,15 @@ void MainInit(void) {
   // 开启遥控器接收
   HAL_UARTEx_ReceiveToIdle_DMA(&huart3, rx_buf, kRxBufLen);
 
+  ImuInit();
+
   // 开启定时器
   HAL_TIM_Base_Start_IT(&htim6);
 }
 
 void MainTask(void) {
   tick++;
+  ImuUpdate();
   HAL_IWDG_Refresh(&hiwdg);
   if (tick < 1000) {
     enable_motor_mode(&hcan1, 1, MIT_MODE);
