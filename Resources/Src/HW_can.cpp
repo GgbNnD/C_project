@@ -25,8 +25,6 @@ static CAN_RxHeaderTypeDef rx_header1, rx_header2;
 static uint8_t can1_rx_data[8], can2_rx_data[8];
 uint32_t pTxMailbox;
 
-const uint32_t kDm4310FeedbackId = 0x11;
-static Joint_Motor_t motor_dm4310;
 /* External variables --------------------------------------------------------*/
 /* Private function prototypes -----------------------------------------------*/
 
@@ -90,9 +88,8 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan) {
     if (HAL_CAN_GetRxMessage(hcan, CAN_RX_FIFO0, &rx_header1, can1_rx_data) ==
         HAL_OK) // 获得接收到的数据头和数据
     {
-      if (rx_header1.StdId == kDm4310FeedbackId) { // 帧头校验
-        // 校验通过进行具体数据处理
-        dm4310_fbdata(&motor_dm4310, can1_rx_data, 8);
+      if (rx_header1.StdId == 0x200) { // 帧头校验
+                                       // 校验通过进行具体数据处理
       }
     }
   }
@@ -113,7 +110,7 @@ void HAL_CAN_RxFifo1MsgPendingCallback(CAN_HandleTypeDef *hcan) {
         HAL_OK) // 获得接收到的数据头和数据
     {
       if (rx_header2.StdId == 0x200) { // 帧头校验
-                                       // 校验通过进行具体数据处理
+        // 校验通过进行具体数据处理
       }
     }
   }
